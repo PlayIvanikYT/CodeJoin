@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="CodeJoin:jar">
+    <output-path>$PROJECT_DIR$/build/confirm</output-path>
+    <root id="archive" name="CodeJoin.jar">
+      <element id="module-output" name="CodeJoin" />
+    </root>
+  </artifact>
+</component>

@@ -1,0 +1,16 @@
+name: CodeJoin
+version: '1.0'
+main: com.playivanikyt.codejoin.CodeJoin
+api-version: 1.16
+author: PlayIvanikYT
+commands:
+  join:
+    description: Включить/отключить приветственные сообщения
+    usage: /join <on|off>
+    permission: codejoin.message
+    permission-message: §x§f§f§e§2§5§9§l▶ §fУ вас нет прав, требуется пермишен! (§ccodejoin.message§f)
+
+permissions:
+  codejoin.message:
+    description: Позволяет использовать /join on/off
+    default: false
