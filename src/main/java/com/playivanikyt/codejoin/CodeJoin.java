@@ -72,19 +72,40 @@ public class CodeJoin extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        FileConfiguration config = getConfig();
+
+        // === Команда /codejoin reload ===
+        if (command.getName().equalsIgnoreCase("codejoin")) {
+            if (args.length == 0 || !args[0].equalsIgnoreCase("reload")) {
+                sender.sendMessage(translateColors(config.getString("messages.reload-usage", "&cИспользование: &e/codejoin reload")));
+                return true;
+            }
+
+            if (!sender.hasPermission("codejoin.reload")) {
+                sender.sendMessage(translateColors(config.getString("messages.reload-no-permission", "&cУ вас нет прав.")));
+                return true;
+            }
+
+            reloadConfig();
+            loadConfigValues();
+            sender.sendMessage(translateColors(config.getString("messages.reload-success", "&a[CodeJoin] Конфигурация перезагружена!")));
+            return true;
+        }
+
+        // === Команда /join on|off ===
         if (!(sender instanceof Player)) {
-            sender.sendMessage(translateColors(getConfig().getString("messages.console", "§x§f§f§e§2§5§9CodeJoin §f- Только игроки могут использовать эту команду!")));
+            sender.sendMessage(translateColors(config.getString("messages.console")));
             return true;
         }
         Player player = (Player) sender;
 
         if (!player.hasPermission("codejoin.message")) {
-            player.sendMessage(translateColors(getConfig().getString("messages.no-permission", "§x§f§f§e§2§5§9&l▶ У вас нет прав для использования этой команды")));
+            player.sendMessage(translateColors(config.getString("messages.no-permission")));
             return true;
         }
 
         if (args.length != 1) {
-            player.sendMessage(translateColors(getConfig().getString("messages.usage", "§x§f§f§e§2§5§9&l▶ §fИспользование: §f§n/join§f <§a§non§f|§c§noff§f>")));
+            player.sendMessage(translateColors(config.getString("messages.usage")));
             return true;
         }
 
@@ -93,12 +114,12 @@ public class CodeJoin extends JavaPlugin implements Listener {
 
         if (arg.equals("on")) {
             disabledPlayers.remove(uuid);
-            player.sendMessage(translateColors(getConfig().getString("messages.command-on", "§x§f§f§e§2§5§9&l▶ §fПриветственные сообщения: §aвключено§f.")));
+            player.sendMessage(translateColors(config.getString("messages.command-on")));
         } else if (arg.equals("off")) {
             disabledPlayers.add(uuid);
-            player.sendMessage(translateColors(getConfig().getString("messages.command-off", "§x§f§f§e§2§5§9&l▶ §fПриветственные сообщения: §cотключено§f.")));
+            player.sendMessage(translateColors(config.getString("messages.command-off")));
         } else {
-            player.sendMessage(translateColors(getConfig().getString("messages.usage", "§x§f§f§e§2§5§9&l▶ §fИспользование: §f§n/join§f <§a§non§f|§c§noff§f>")));
+            player.sendMessage(translateColors(config.getString("messages.usage")));
         }
 
         return true;

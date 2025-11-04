@@ -9,8 +9,18 @@ commands:
     usage: /join <on|off>
     permission: codejoin.message
     permission-message: §x§f§f§e§2§5§9§l▶ §fУ вас нет прав, требуется пермишен! (§ccodejoin.message§f)
+  codejoin:
+    description: Перезагрузка конфига плагина
+    usage: /codejoin <reload>
+    aliases:
+      - cj
+    permission: codejoin.reload
+    permission-message: §x§f§f§e§2§5§9§l▶ §fУ вас нет прав, требуется пермишен! (§ccodejoin.reload§f)
 
 permissions:
   codejoin.message:
     description: Позволяет использовать /join on/off
     default: false
+  codejoin.reload:
+    description: Перезагрузка конфига
+    default: op
